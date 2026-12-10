@@ -115,7 +115,7 @@ struct ProfileView: View {
     
     private var savedProfilesSection: some View {
         Section {
-            ForEach(viewModel.savedProfiles, id: \.accountID.oid) { profile in
+            ForEach(viewModel.savedProfiles.filter { !$0.isLocal || !$0.displayName.isEmpty }, id: \.accountID.oid) { profile in
                 Button {
                     Task { await viewModel.selectProfile(profile) }
                 } label: {
@@ -147,13 +147,6 @@ struct ProfileView: View {
                 isShowingAddProfile = true
             } label: {
                 ProfileRow(title: Strings.Profile.addProfile, icon: "plus.circle")
-            }
-            if !viewModel.savedProfiles.contains(where: \.isLocal) {
-                Button {
-                    Task { await viewModel.createLocalProfile() }
-                } label: {
-                    ProfileRow(title: Strings.Profile.manualProfile, icon: "pencil.circle")
-                }
             }
         } header: {
             DashboardSectionHeader(title: Strings.Profile.savedProfilesHeader, icon: "person.2")

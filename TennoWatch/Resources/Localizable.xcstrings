@@ -1,6 +1,215 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "profile_profile_type_key" : {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profile type"
+          }
+        }
+      }
+    },
+    "profile_local_profile_key" : {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Local"
+          }
+        }
+      }
+    },
+    "profile_remote_profile_key" : {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote"
+          }
+        }
+      }
+    },
+    "profile_local_name_key" : {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profile name"
+          }
+        }
+      }
+    },
+    "profile_create_profile_key" : {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create profile"
+          }
+        }
+      }
+    },
+    "profile_local_name_required_key" : {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter a name for this local profile."
+          }
+        }
+      }
+    },
+    "mastery_select_items_key" : {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select items"
+          }
+        }
+      }
+    },
+    "mastery_done_key" : {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
+          }
+        }
+      }
+    },
+    "mastery_select_all_key" : {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select all"
+          }
+        }
+      }
+    },
+    "mastery_mark_mastered_key" : {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mark mastered"
+          }
+        }
+      }
+    },
+    "mastery_mark_unmastered_key" : {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mark unmastered"
+          }
+        }
+      }
+    },
+    "mastery_total_obtainable_xp_format_key" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ XP obtainable"
+          }
+        }
+      }
+    },
+    "mastery_catalog_xp_format_key" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ / %@ XP"
+          }
+        }
+      }
+    },
+    "mastery_non_founder_mastery_key" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Excludes founder equipment"
+          }
+        }
+      }
+    },
+    "mastery_catalog_completion_key" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Catalog completion"
+          }
+        }
+      }
+    },
+    "mastery_earned_xp_format_key" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ XP earned"
+          }
+        }
+      }
+    },
+    "mastery_xp_required_for_rank_format_key" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ XP required for %@"
+          }
+        }
+      }
+    },
+    "mastery_xp_to_legendary_rank_format_key" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ XP to LR%lld"
+          }
+        }
+      }
+    },
+    "mastery_legendary_rank_format_key" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LR%lld"
+          }
+        }
+      }
+    },
     "/ %@" : {
       "comment" : "A slash followed by the total number of items in a mastery category.",
       "isCommentAutoGenerated" : true
@@ -726,6 +935,61 @@
         }
       }
     },
+    "mastery_breakdown_amps_key" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Amps"
+          }
+        }
+      }
+    },
+    "mastery_breakdown_archgun_key" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Archgun"
+          }
+        }
+      }
+    },
+    "mastery_breakdown_archmelee_key" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Archmelee"
+          }
+        }
+      }
+    },
+    "mastery_breakdown_archwing_key" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Archwing"
+          }
+        }
+      }
+    },
+    "mastery_breakdown_companions_key" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Companions"
+          }
+        }
+      }
+    },
     "mastery_breakdown_header_key" : {
       "comment" : "Section header above the mastery point breakdown by category, mirroring the in-game profile panel.",
       "extractionState" : "manual",
@@ -734,6 +998,138 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mastery Breakdown"
+          }
+        }
+      }
+    },
+    "mastery_breakdown_k_drives_key" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "K-Drives"
+          }
+        }
+      }
+    },
+    "mastery_breakdown_kitguns_key" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kitguns"
+          }
+        }
+      }
+    },
+    "mastery_breakdown_melee_weapons_key" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Melee Weapons"
+          }
+        }
+      }
+    },
+    "mastery_breakdown_missions_key" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Missions"
+          }
+        }
+      }
+    },
+    "mastery_breakdown_necramechs_key" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Necramechs"
+          }
+        }
+      }
+    },
+    "mastery_breakdown_primary_weapons_key" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Primary Weapons"
+          }
+        }
+      }
+    },
+    "mastery_breakdown_railjack_components_key" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Railjack Components"
+          }
+        }
+      }
+    },
+    "mastery_breakdown_secondary_weapons_key" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Secondary Weapons"
+          }
+        }
+      }
+    },
+    "mastery_breakdown_sentinel_weapons_key" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sentinel Weapons"
+          }
+        }
+      }
+    },
+    "mastery_breakdown_sentinels_key" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sentinels"
+          }
+        }
+      }
+    },
+    "mastery_breakdown_steel_path_missions_key" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Steel Path Missions"
+          }
+        }
+      }
+    },
+    "mastery_breakdown_warframes_key" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Warframes"
           }
         }
       }
@@ -806,6 +1202,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Не опановано"
+          }
+        }
+      }
+    },
+    "mastery_filter_partly_mastered_key" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partly mastered"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Частково опановано"
           }
         }
       }
@@ -1151,6 +1564,17 @@
         }
       }
     },
+    "profile_drifter_intrinsics_key" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drifter Intrinsics"
+          }
+        }
+      }
+    },
     "profile_id_help_cancel_button_key" : {
       "comment" : "Cancel button on the player ID help alert.",
       "extractionState" : "manual",
@@ -1301,6 +1725,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Manual tracking"
+          }
+        }
+      }
+    },
+    "profile_railjack_intrinsics_key" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Railjack Intrinsics"
           }
         }
       }
@@ -1494,6 +1929,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Очистити кеш"
+          }
+        }
+      }
+    },
+    "settings_exclude_locked_items_description_key" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exclude locked items from completion counts and remaining Mastery XP. Already-earned XP still counts toward your rank."
+          }
+        }
+      }
+    },
+    "settings_exclude_locked_items_label_key" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exclude locked items"
           }
         }
       }

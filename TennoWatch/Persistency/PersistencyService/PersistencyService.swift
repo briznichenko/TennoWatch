@@ -111,9 +111,10 @@ actor DefaultPersistencyService: PersistencyService {
             let earnedXP = summary.categories.reduce(0) { $0 + $1.earnedMasteryPoints }
                 + summary.nonItemCategories.reduce(0) { $0 + $1.earnedMasteryPoints }
             return MasterySnapshot(
-                accountID: profile.accountID, name: profile.isLocal ? "" : profile.displayName,
+                accountID: profile.accountID, name: profile.displayName,
                 playerRank: profile.isLocal ? nil : profile.playerLevel,
-                earnedXP: earnedXP, updatedAt: profile.lastUpdated
+                earnedXP: earnedXP, obtainableMasteryMax: summary.obtainableMasteryMax,
+                updatedAt: profile.lastUpdated
             )
         }
         WidgetSnapshotStore().saveMastery(snapshots.sorted { $0.accountID < $1.accountID })
