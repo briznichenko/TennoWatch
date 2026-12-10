@@ -176,6 +176,8 @@ struct Strings {
         static var title: String { Strings.string("settings_title_key", "Settings") }
         static var notificationsHeader: String { Strings.string("settings_notifications_header_key", "Notifications") }
         static var voidTraderNotificationsLabel: String { Strings.string("settings_void_trader_notifications_label_key", "Void Trader arrival") }
+        static var excludeLockedItemsLabel: String { Strings.string("settings_exclude_locked_items_label_key", "Exclude locked items") }
+        static var excludeLockedItemsDescription: String { Strings.string("settings_exclude_locked_items_description_key", "Exclude locked items from completion counts and remaining Mastery XP. Already-earned XP still counts toward your rank.") }
         static var storageHeader: String { Strings.string("settings_storage_header_key", "Storage") }
         static var clearCache: String { Strings.string("settings_clear_cache_key", "Clear cache") }
         static var clearCacheConfirmation: String { Strings.string("settings_clear_cache_confirmation_key", "Delete all saved profiles, catalog data, and preferences from this device?") }
@@ -191,6 +193,11 @@ struct Strings {
 
     struct Mastery {
         private init() {}
+        static var markUnmastered: String { Strings.string("mastery_mark_unmastered_key", "Mark unmastered") }
+        static var markMastered: String { Strings.string("mastery_mark_mastered_key", "Mark mastered") }
+        static var selectAll: String { Strings.string("mastery_select_all_key", "Select all") }
+        static var done: String { Strings.string("mastery_done_key", "Done") }
+        static var selectItems: String { Strings.string("mastery_select_items_key", "Select items") }
         static var baseStarChart: String { Strings.string("mastery_base_star_chart_key", "Base Star Chart") }
         static var steelPath: String { Strings.string("mastery_steel_path_key", "Steel Path") }
         static var title: String { Strings.string("mastery_title_key", "Mastery") }
@@ -199,17 +206,43 @@ struct Strings {
         static var sortOptionName: String { Strings.string("mastery_sort_option_name_key", "Name") }
         static var sortOptionPointsRemaining: String { Strings.string("mastery_sort_option_points_remaining_key", "Points remaining") }
         static var filterMissing: String { Strings.string("mastery_filter_missing_key", "Missing") }
+        static var filterPartlyMastered: String { Strings.string("mastery_filter_partly_mastered_key", "Partly mastered") }
         static var filterMastered: String { Strings.string("mastery_filter_mastered_key", "Mastered") }
         static var filterLocked: String { Strings.string("mastery_filter_locked_key", "Locked") }
         static var itemStateMastered: String { Strings.string("mastery_item_state_mastered_key", "Mastered") }
         static var itemStateUnobtainable: String { Strings.string("mastery_item_state_unobtainable_key", "Unobtainable") }
 
         static func rankBadge(_ rank: Int) -> String {
-            String(format: Strings.string("mastery_rank_format_key", "MR %lld"), rank)
+            if rank > 30 {
+                return String(format: Strings.string("mastery_legendary_rank_format_key", "LR%lld"), rank - 30)
+            }
+            return String(format: Strings.string("mastery_rank_format_key", "MR %lld"), rank)
         }
 
         static func xpToNextRank(_ xpToNextRank: String, nextRank: Int) -> String {
-            String(format: Strings.string("mastery_xp_to_next_rank_format_key", "%@ XP to MR %lld"), xpToNextRank, nextRank)
+            if nextRank > 30 {
+                return String(format: Strings.string("mastery_xp_to_legendary_rank_format_key", "%@ XP to LR%lld"), xpToNextRank, nextRank - 30)
+            }
+            return String(format: Strings.string("mastery_xp_to_next_rank_format_key", "%@ XP to MR %lld"), xpToNextRank, nextRank)
+        }
+
+        static func xpRequiredForRank(_ xp: String, rank: Int) -> String {
+            String(format: Strings.string("mastery_xp_required_for_rank_format_key", "%@ XP required for %@"), xp, rankBadge(rank))
+        }
+
+        static func earnedXP(_ xp: String) -> String {
+            String(format: Strings.string("mastery_earned_xp_format_key", "%@ XP earned"), xp)
+        }
+
+        static func totalObtainableXP(_ xp: String) -> String {
+            String(format: Strings.string("mastery_total_obtainable_xp_format_key", "%@ XP obtainable"), xp)
+        }
+
+        static var catalogCompletion: String { Strings.string("mastery_catalog_completion_key", "Catalog completion") }
+        static var nonFounderMastery: String { Strings.string("mastery_non_founder_mastery_key", "Excludes founder equipment") }
+
+        static func catalogXP(earned: String, maximum: String) -> String {
+            String(format: Strings.string("mastery_catalog_xp_format_key", "%@ / %@ XP"), earned, maximum)
         }
 
         static func itemsLeft(_ count: Int) -> String {
@@ -228,6 +261,27 @@ struct Strings {
         }
 
         static var breakdownHeader: String { Strings.string("mastery_breakdown_header_key", "Mastery Breakdown") }
+
+        struct Breakdown {
+            private init() {}
+            static var warframes: String { Strings.string("mastery_breakdown_warframes_key", "Warframes") }
+            static var primaryWeapons: String { Strings.string("mastery_breakdown_primary_weapons_key", "Primary Weapons") }
+            static var secondaryWeapons: String { Strings.string("mastery_breakdown_secondary_weapons_key", "Secondary Weapons") }
+            static var meleeWeapons: String { Strings.string("mastery_breakdown_melee_weapons_key", "Melee Weapons") }
+            static var kitguns: String { Strings.string("mastery_breakdown_kitguns_key", "Kitguns") }
+            static var missions: String { Strings.string("mastery_breakdown_missions_key", "Missions") }
+            static var steelPathMissions: String { Strings.string("mastery_breakdown_steel_path_missions_key", "Steel Path Missions") }
+            static var sentinels: String { Strings.string("mastery_breakdown_sentinels_key", "Sentinels") }
+            static var sentinelWeapons: String { Strings.string("mastery_breakdown_sentinel_weapons_key", "Sentinel Weapons") }
+            static var companions: String { Strings.string("mastery_breakdown_companions_key", "Companions") }
+            static var archwing: String { Strings.string("mastery_breakdown_archwing_key", "Archwing") }
+            static var archgun: String { Strings.string("mastery_breakdown_archgun_key", "Archgun") }
+            static var archmelee: String { Strings.string("mastery_breakdown_archmelee_key", "Archmelee") }
+            static var amps: String { Strings.string("mastery_breakdown_amps_key", "Amps") }
+            static var kDrives: String { Strings.string("mastery_breakdown_k_drives_key", "K-Drives") }
+            static var necramechs: String { Strings.string("mastery_breakdown_necramechs_key", "Necramechs") }
+            static var railjackComponents: String { Strings.string("mastery_breakdown_railjack_components_key", "Railjack Components") }
+        }
     }
 
     struct Openings {
@@ -253,6 +307,12 @@ struct Strings {
 
     struct Profile {
         private init() {}
+        static var localNameRequired: String { Strings.string("profile_local_name_required_key", "Enter a name for this local profile.") }
+        static var createProfile: String { Strings.string("profile_create_profile_key", "Create profile") }
+        static var localName: String { Strings.string("profile_local_name_key", "Profile name") }
+        static var remoteProfile: String { Strings.string("profile_remote_profile_key", "Remote") }
+        static var localProfile: String { Strings.string("profile_local_profile_key", "Local") }
+        static var profileType: String { Strings.string("profile_profile_type_key", "Profile type") }
         static var addProfile: String { Strings.string("profile_add_profile_key", "Add profile") }
         static var savedProfilesHeader: String { Strings.string("profile_saved_profiles_header_key", "Saved profiles") }
         static var manualProfile: String { Strings.string("profile_manual_profile_key", "Manual tracking") }

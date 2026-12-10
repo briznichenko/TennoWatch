@@ -6,7 +6,7 @@
 
 `swiftlint.yml` runs on the same events using the official SwiftLint 0.65.1 container, pinned by image digest, on Ubuntu. It uses `.swiftlint.yml` and GitHub annotations. Errors fail the job; warnings do not. The existing Xcode lint phase remains useful locally, but the dedicated job enforces linting even when SwiftLint is absent from a build runner.
 
-`refresh-game-data.yml` runs every Monday at 07:17 UTC and can be started manually. It always checks out the repository's default branch, refreshes the mastery catalog from Digital Extremes PublicExport and the Prime release list from WFCD, validates both snapshots, and opens or updates a single PR from `maintenance/game-data-refresh`. Only these two resource files can enter that PR. It preserves the manually maintained non-item mastery sources and discards timestamp-only changes. It never merges the PR.
+`refresh-game-data.yml` runs every Monday at 07:17 UTC and can be started manually. It always checks out `develop`, refreshes the mastery catalog from Digital Extremes PublicExport and the Prime release list from WFCD, validates both snapshots, and opens or updates a single PR from `maintenance/game-data-refresh` into `develop`. Only these two resource files can enter that PR. It preserves the manually maintained non-item mastery sources and discards timestamp-only changes. It never merges the PR.
 
 The refresh does not update `Scripts/input.json`, generated item-name mappings, or the bundled `solNodes.json` snapshot. Those remain separate manual updates.
 
@@ -18,7 +18,7 @@ The refresh does not update `Scripts/input.json`, generated item-name mappings, 
 4. After the first runs, configure the desired branch rules to require `Build and test (macos)`, `Build and test (ios)`, and `SwiftLint` before merging.
 5. When the refresh bot opens or updates a PR, select **Approve workflows to run** if GitHub requests approval, then review its data changes and merge after checks pass. The built-in `GITHUB_TOKEN` can require this approval for bot-created PR checks. Fully unattended checks would require a separately configured GitHub App token or personal token.
 
-The refresh always uses the default branch's scripts and resources, including when manually started from another branch. A failed download or validation stops before opening a PR. No content change means no new refresh commit. Existing refresh PRs are updated rather than duplicated.
+The refresh always uses `develop`'s scripts and resources and targets `develop`, including when manually started from another branch. A failed download or validation stops before opening a PR. No content change means no new refresh commit. Existing refresh PRs are updated rather than duplicated.
 
 ## Local validation
 

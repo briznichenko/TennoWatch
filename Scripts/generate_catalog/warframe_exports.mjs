@@ -1,6 +1,7 @@
 import fetch from "node-fetch";
 import lzma from "lzma";
 
+const INDEX_URL = "https://origin.warframe.com";
 const CONTENT_URL = "https://content.warframe.com";
 
 function decompressLZMA(buffer) {
@@ -19,7 +20,7 @@ function parseDamagedJSON(json) {
 let endpointsPromise;
 
 async function fetchEndpoints() {
-    const response = await fetch(`${CONTENT_URL}/PublicExport/index_en.txt.lzma`);
+    const response = await fetch(`${INDEX_URL}/PublicExport/index_en.txt.lzma`);
     if (!response.ok) {
         throw new Error(`Failed to fetch endpoints: ${response.status} ${response.statusText}`);
     }

@@ -9,10 +9,11 @@ import SwiftUI
 
 struct MasteryView: View {
     // MARK: - Object Properties
+    @Environment(ManualMasteryStore.self) private var manualMasteryStore
     @State private var viewModel: MasteryViewModel
     @State private var coordinator = MasteryCoordinator()
     @State private var isCategoriesExpanded: Bool = true
-    @AppStorage(UserDefaultsAccountIDStore.storageKey) private var currentAccountID: String?
+    @AppStorage(MasteryRules.excludeLockedItemsKey) private var excludeLockedItems = false
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -27,6 +28,9 @@ struct MasteryView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: DashboardLayout.sectionSpacing) {
                     summaryCard
+                    if viewModel.summary != nil {
+                        catalogCompletionCard
+                    }
                     categoryList
                     otherSourcesList
                 }
@@ -58,8 +62,11 @@ struct MasteryView: View {
                     MasteryBreakdownView(viewModel: viewModel)
                 }
             }
-            .task(id: currentAccountID) {
+            .task(id: manualMasteryStore.revision) {
                 await viewModel.fetchCatalog()
+            }
+            .onChange(of: excludeLockedItems, initial: true) { _, value in
+                viewModel.excludeLockedItems = value
             }
             .platformRefreshable(isDisabled: viewModel.isLoading) {
                 await viewModel.fetchCatalog()
@@ -74,6 +81,8 @@ struct MasteryView: View {
         } label: {
             MasteryRankCard(
                 progress: viewModel.rankProgress,
+                obtainableMasteryMax: viewModel.summary?.obtainableMasteryMax,
+                earnedXP: viewModel.obtainableMasteryXP,
                 itemsRemaining: viewModel.obtainableItemsRemaining
             )
         }
@@ -114,6 +123,30 @@ struct MasteryView: View {
                 }
             }
         }
+    }
+
+    private var catalogCompletionCard: some View {
+        VStack(alignment: .leading, spacing: DashboardLayout.gridSpacing) {
+            Text(Strings.Mastery.catalogCompletion)
+                .font(.headline)
+                .foregroundStyle(Color.labelPrimary)
+            Text(Strings.Mastery.catalogXP(
+                earned: viewModel.obtainableMasteryXP.formatted(),
+                maximum: viewModel.obtainableMasteryMax.formatted()
+            ))
+            .font(.subheadline.monospacedDigit())
+            .foregroundStyle(Color.labelPrimary)
+            ProgressView(
+                value: Double(viewModel.obtainableMasteryXP),
+                total: Double(max(1, viewModel.obtainableMasteryMax))
+            )
+            Text(Strings.Mastery.nonFounderMastery)
+                .font(.caption)
+                .foregroundStyle(Color.labelSecondary)
+        }
+        .padding(DashboardLayout.contentPadding)
+        .background(DashboardCardBackground())
+        .accessibilityElement(children: .combine)
     }
 
     private var categoryColumns: [GridItem] {
