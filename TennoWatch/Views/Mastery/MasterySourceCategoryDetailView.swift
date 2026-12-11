@@ -13,10 +13,28 @@ struct MasterySourceCategoryDetailView: View {
 
     // MARK: - Object Properties
     @State private var viewModel: MasterySourceCategoryDetailViewModel
+    @State private var expandedPlanets: Set<String> = []
 
     // MARK: - Init
     init(viewModel: MasterySourceCategoryDetailViewModel) {
         self.viewModel = viewModel
+    }
+
+    private var isSearching: Bool {
+        !viewModel.searchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
+
+    private func isPlanetExpanded(_ planet: String?) -> Bool {
+        guard let planet else { return true }
+        return isSearching || expandedPlanets.contains(planet)
+    }
+
+    private func togglePlanet(_ planet: String) {
+        if expandedPlanets.contains(planet) {
+            expandedPlanets.remove(planet)
+        } else {
+            expandedPlanets.insert(planet)
+        }
     }
 
     // MARK: - Body
@@ -24,16 +42,25 @@ struct MasterySourceCategoryDetailView: View {
         ThemedList {
             if viewModel.isNodeCategory {
                 ForEach(viewModel.nodePlanetSections) { section in
+                    let isExpanded = isPlanetExpanded(section.planet)
                     Section {
-                        ForEach(section.items, id: \.uniqueName) { item in
-                            MasterySourceView(
-                                viewModel: .init(source: item, stripsStarChartModeSuffix: true),
-                                nodeDetailStyle: .missionType
-                            )
+                        if isExpanded {
+                            ForEach(section.items, id: \.uniqueName) { item in
+                                MasterySourceView(
+                                    viewModel: .init(source: item, stripsStarChartModeSuffix: true),
+                                    nodeDetailStyle: .missionType
+                                )
+                            }
                         }
                     } header: {
                         if let planet = section.planet {
-                            SectionHeaderLabel(planet)
+                            CollapsibleSectionHeader(
+                                title: planet,
+                                count: section.items.count,
+                                isExpanded: isExpanded
+                            ) {
+                                togglePlanet(planet)
+                            }
                         }
                     }
                 }
