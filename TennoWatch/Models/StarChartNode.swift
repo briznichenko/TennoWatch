@@ -36,9 +36,37 @@ struct StarChartNode: Decodable {
             : uniqueName
         return nodes[key]
     }
+
+    static func planetSections<Item>(
+        from items: [Item],
+        planet: (Item) -> String?
+    ) -> [StarChartPlanetSection<Item>] {
+        Dictionary(grouping: items, by: planet)
+            .map { StarChartPlanetSection(planet: $0.key, items: $0.value) }
+            .sorted {
+                guard let lhs = $0.planet else { return false }
+                guard let rhs = $1.planet else { return true }
+                return lhs.localizedStandardCompare(rhs) == .orderedAscending
+            }
+    }
+}
+
+struct StarChartPlanetSection<Item>: Identifiable {
+    let planet: String?
+    let items: [Item]
+
+    var id: String { planet ?? "" }
 }
 
 extension MasterySourceModel {
+    var planet: String? {
+        StarChartNode.node(for: uniqueName)?.planet
+    }
+
+    var missionType: String? {
+        StarChartNode.node(for: uniqueName)?.missionType
+    }
+
     var nodeDetails: String? {
         guard let details = StarChartNode.node(for: uniqueName)?.detailText, !details.isEmpty else { return nil }
         return details

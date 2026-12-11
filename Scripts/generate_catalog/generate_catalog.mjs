@@ -8,6 +8,9 @@ const OUTPUT_PATH = process.env.CATALOG_OUTPUT_PATH
     ?? path.join(__dirname, "..", "..", "TennoWatch", "Resources", "masterycatalog.json");
 
 const FOUNDERS_NAMES = new Set(["Excalibur Prime", "Skana Prime", "Lato Prime"]);
+const EXCLUDED_UNIQUE_NAMES = new Set([
+    "/Lotus/Powersuits/Brysko/Hound/BryskoHoundSuit"
+]);
 const KITGUN_PRIMARY_NAMES = new Set([
     "/Lotus/Weapons/SolarisUnited/Secondary/SUModularSecondarySet1/Barrel/SUModularSecondaryBarrelBPart",
     "/Lotus/Weapons/SolarisUnited/Secondary/SUModularSecondarySet1/Barrel/SUModularSecondaryBarrelCPart",
@@ -62,6 +65,7 @@ function categorizePistol(uniqueName) {
 }
 
 function categorizeItem(item, sourceEndpoint) {
+    if (EXCLUDED_UNIQUE_NAMES.has(item.uniqueName)) return null;
     if (item.productCategory === "Pistols") {
         const bucket = categorizePistol(item.uniqueName);
         if (bucket === null) return null;

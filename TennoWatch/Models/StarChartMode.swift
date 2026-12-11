@@ -37,6 +37,12 @@ extension MasterySourceModel {
     var starChartMode: StarChartMode {
         uniqueName.hasSuffix(StarChartRules.steelPathSuffix) ? .steelPath : .base
     }
+
+    var displayName: String {
+        name.hasSuffix(StarChartRules.steelPathNameSuffix)
+            ? String(name.dropLast(StarChartRules.steelPathNameSuffix.count))
+            : name
+    }
 }
 
 extension MissionStat {
@@ -45,4 +51,5 @@ extension MissionStat {
 struct StarChartRules {
     static let steelPathTier = 1
     static let steelPathSuffix = "#steelPath"
+    static let steelPathNameSuffix = " (Steel Path)"
 }

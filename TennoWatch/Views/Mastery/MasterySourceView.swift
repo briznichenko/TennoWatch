@@ -8,16 +8,27 @@
 import SwiftUI
 
 struct MasterySourceView: View {
+    enum NodeDetailStyle {
+        case none, missionType, full
+    }
+
     // MARK: - Object Properties
     let viewModel: MasterySourceViewModel
-    private let showsNodeDetails: Bool
+    private let nodeDetailStyle: NodeDetailStyle
 
-    init(viewModel: MasterySourceViewModel, showsNodeDetails: Bool = false) {
+    init(viewModel: MasterySourceViewModel, nodeDetailStyle: NodeDetailStyle = .none) {
         self.viewModel = viewModel
-        self.showsNodeDetails = showsNodeDetails
+        self.nodeDetailStyle = nodeDetailStyle
     }
 
     // MARK: - Computed Properties
+    private var nodeSubtitle: String? {
+        switch nodeDetailStyle {
+        case .none: nil
+        case .missionType: viewModel.missionType ?? viewModel.nodeDetails
+        case .full: viewModel.nodeDetails
+        }
+    }
     private var textColor: Color {
         viewModel.isDimmed ? .labelSecondary : .labelPrimary
     }
@@ -36,8 +47,8 @@ struct MasterySourceView: View {
             VStack(alignment: .leading, spacing: ListLayout.compactDetailSpacing) {
                 Text(viewModel.name)
                     .foregroundStyle(textColor)
-                if showsNodeDetails, let details = viewModel.nodeDetails {
-                    Text(details)
+                if let subtitle = nodeSubtitle {
+                    Text(subtitle)
                         .font(.caption)
                         .foregroundStyle(Color.labelSecondary)
                 }

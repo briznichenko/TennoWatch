@@ -1378,6 +1378,23 @@
         }
       }
     },
+    "mastery_star_chart_mode_key" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Star Chart"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Зоряна карта"
+          }
+        }
+      }
+    },
     "mastery_steel_path_key" : {
       "extractionState" : "stale",
       "localizations" : {

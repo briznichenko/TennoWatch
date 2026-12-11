@@ -19,40 +19,43 @@ struct OpeningsSourceCategoryDetailView: View {
             if viewModel.isNodeCategory {
                 ForEach(viewModel.nodePlanetSections) { section in
                     Section {
-                        ForEach(section.items) { group in
-                            if let planet = group.planet {
-                                Text(planet)
-                                    .font(.headline)
-                                    .foregroundStyle(Color.labelSecondary)
-                                    .listRowSeparator(.hidden)
-                            }
-                            ForEach(group.sources) { source in
-                                MasterySourceView(viewModel: source, showsNodeDetails: true)
-                            }
-                        }
-                    } header: {
-                        SectionHeaderLabel(section.mode.title)
-                    }
-                }
-            } else if viewModel.isStarChartCategory {
-                ForEach(viewModel.starChartSections) { section in
-                    Section {
                         ForEach(section.items) { source in
-                            MasterySourceView(viewModel: source, showsNodeDetails: true)
+                            MasterySourceView(viewModel: source, nodeDetailStyle: .missionType)
                         }
                     } header: {
-                        SectionHeaderLabel(section.mode.title)
+                        if let planet = section.planet {
+                            SectionHeaderLabel(planet)
+                        }
                     }
                 }
             } else {
-                ForEach(viewModel.filteredSources) { source in
+                ForEach(viewModel.modeFilteredSources) { source in
                     MasterySourceView(viewModel: source)
                 }
             }
         }
         .listStyle(.plain)
         .searchable(text: $viewModel.searchText, prompt: viewModel.isStarChartCategory ? Strings.Common.searchNodes : Strings.Common.search)
+        .safeAreaInset(edge: .top) {
+            if viewModel.isStarChartCategory {
+                Picker(Strings.Mastery.starChartMode, selection: $viewModel.starChartMode) {
+                    ForEach(StarChartMode.allCases) { mode in
+                        Text(mode.title).tag(mode)
+                    }
+                }
+                .pickerStyle(.segmented)
+                .labelsHidden()
+                .padding(.horizontal)
+                .padding(.vertical, Layout.controlsVerticalPadding)
+                .frame(maxWidth: .infinity)
+                .background(Color.bg)
+            }
+        }
         .navigationTitle(viewModel.categoryName.sentenceCased)
         .inlineNavigationTitle()
     }
+}
+
+private struct Layout {
+    static let controlsVerticalPadding: CGFloat = 8
 }
