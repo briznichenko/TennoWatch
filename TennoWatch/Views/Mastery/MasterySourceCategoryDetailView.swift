@@ -13,28 +13,62 @@ struct MasterySourceCategoryDetailView: View {
 
     // MARK: - Object Properties
     @State private var viewModel: MasterySourceCategoryDetailViewModel
+    @State private var expandedPlanets: Set<String> = []
 
     // MARK: - Init
     init(viewModel: MasterySourceCategoryDetailViewModel) {
         self.viewModel = viewModel
     }
 
+    private var isSearching: Bool {
+        !viewModel.searchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
+
+    private func isPlanetExpanded(_ planet: String?) -> Bool {
+        guard let planet else { return true }
+        return isSearching || expandedPlanets.contains(planet)
+    }
+
+    private func togglePlanet(_ planet: String) {
+        if expandedPlanets.contains(planet) {
+            expandedPlanets.remove(planet)
+        } else {
+            expandedPlanets.insert(planet)
+        }
+    }
+
     // MARK: - Body
     var body: some View {
         ThemedList {
-            if viewModel.isStarChartCategory {
-                ForEach(viewModel.starChartSections) { section in
+            if viewModel.isNodeCategory {
+                ForEach(viewModel.nodePlanetSections) { section in
+                    let isExpanded = isPlanetExpanded(section.planet)
                     Section {
-                        ForEach(section.items, id: \.uniqueName) { item in
-                            MasterySourceView(viewModel: .init(source: item))
+                        if isExpanded {
+                            ForEach(section.items, id: \.uniqueName) { item in
+                                MasterySourceView(
+                                    viewModel: .init(source: item, stripsStarChartModeSuffix: true),
+                                    nodeDetailStyle: .missionType
+                                )
+                            }
                         }
                     } header: {
-                        SectionHeaderLabel(section.mode.title)
+                        if let planet = section.planet {
+                            CollapsibleSectionHeader(
+                                title: planet,
+                                count: section.items.count,
+                                isExpanded: isExpanded
+                            ) {
+                                togglePlanet(planet)
+                            }
+                        }
                     }
                 }
             } else {
                 ForEach(viewModel.sortedItems, id: \.uniqueName) { item in
-                    MasterySourceView(viewModel: .init(source: item))
+                    MasterySourceView(
+                        viewModel: .init(source: item, stripsStarChartModeSuffix: viewModel.isStarChartCategory)
+                    )
                 }
             }
         }
@@ -46,11 +80,25 @@ struct MasterySourceCategoryDetailView: View {
             }
         }
         .safeAreaInset(edge: .top) {
-            if viewModel.availableFilters.count > 1 {
-                FilterPills(options: viewModel.availableFilters, title: \.title, selection: $viewModel.filter)
-                    .padding(.horizontal)
-                    .padding(.vertical, Layout.filterVerticalPadding)
-                    .background(Color.bg)
+            if viewModel.isStarChartCategory || viewModel.availableFilters.count > 1 {
+                VStack(spacing: Layout.controlsSpacing) {
+                    if viewModel.isStarChartCategory {
+                        Picker(Strings.Mastery.starChartMode, selection: $viewModel.starChartMode) {
+                            ForEach(StarChartMode.allCases) { mode in
+                                Text(mode.title).tag(mode)
+                            }
+                        }
+                        .pickerStyle(.segmented)
+                        .labelsHidden()
+                    }
+                    if viewModel.availableFilters.count > 1 {
+                        FilterPills(options: viewModel.availableFilters, title: \.title, selection: $viewModel.filter)
+                    }
+                }
+                .padding(.horizontal)
+                .padding(.vertical, Layout.filterVerticalPadding)
+                .frame(maxWidth: .infinity)
+                .background(Color.bg)
             }
         }
         .navigationTitle(viewModel.categoryName.sentenceCased)
@@ -77,4 +125,5 @@ struct MasterySourceCategoryDetailView: View {
 
 private struct Layout {
     static let filterVerticalPadding: CGFloat = 8
+    static let controlsSpacing: CGFloat = 8
 }

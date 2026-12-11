@@ -198,6 +198,7 @@ struct Strings {
         static var selectAll: String { Strings.string("mastery_select_all_key", "Select all") }
         static var done: String { Strings.string("mastery_done_key", "Done") }
         static var selectItems: String { Strings.string("mastery_select_items_key", "Select items") }
+        static var starChartMode: String { Strings.string("mastery_star_chart_mode_key", "Star Chart") }
         static var baseStarChart: String { Strings.string("mastery_base_star_chart_key", "Base Star Chart") }
         static var steelPath: String { Strings.string("mastery_steel_path_key", "Steel Path") }
         static var title: String { Strings.string("mastery_title_key", "Mastery") }

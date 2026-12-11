@@ -15,13 +15,15 @@ final class MasterySourceViewModel: Identifiable {
 
     // MARK: - Object Properties
     private let source: MasterySourceModel
+    private let stripsStarChartModeSuffix: Bool
 
     var id: String { source.uniqueName }
 
     // MARK: - Computed Properties
-    var name: String { source.name }
+    var name: String { stripsStarChartModeSuffix ? source.displayName : source.name }
     var uniqueName: String { source.uniqueName }
-    var planet: String? { StarChartNode.node(for: uniqueName)?.planet }
+    var planet: String? { source.planet }
+    var missionType: String? { source.missionType }
     var nodeDetails: String? { source.nodeDetails }
     var searchableText: String { source.searchableText }
     var starChartMode: StarChartMode { source.starChartMode }
@@ -49,8 +51,9 @@ final class MasterySourceViewModel: Identifiable {
     var state: State { source.isMastered == true ? .mastered : .unmastered }
 
     // MARK: - Init
-    init(source: MasterySourceModel) {
+    init(source: MasterySourceModel, stripsStarChartModeSuffix: Bool = false) {
         self.source = source
+        self.stripsStarChartModeSuffix = stripsStarChartModeSuffix
     }
 }
 

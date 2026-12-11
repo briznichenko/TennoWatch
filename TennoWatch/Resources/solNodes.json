@@ -2248,5 +2248,35 @@
     "value": "Fortuna (Venus)",
     "enemy": "Corpus",
     "type": "Relay"
+  },
+  "TauNode151": {
+    "value": "Olivine (Perita)",
+    "enemy": "Dazannah",
+    "type": "Exterminate"
+  },
+  "TauNode152": {
+    "value": "Ooid (Perita)",
+    "enemy": "Dazannah",
+    "type": "Sandstorm Survival"
+  },
+  "TauNode153": {
+    "value": "Garnet (Perita)",
+    "enemy": "Dazannah",
+    "type": "Assassination"
+  },
+  "TauNode154": {
+    "value": "Silica (Perita)",
+    "enemy": "Dazannah",
+    "type": "Engineer Defense"
+  },
+  "TauNode155": {
+    "value": "Coral (Perita)",
+    "enemy": "Dazannah",
+    "type": "Harvest"
+  },
+  "TauNode156": {
+    "value": "Basalt (Perita)",
+    "enemy": "Dazannah",
+    "type": "Convoy"
   }
 }

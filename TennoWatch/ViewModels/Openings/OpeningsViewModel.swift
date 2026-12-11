@@ -139,9 +139,11 @@ final class OpeningsViewModel {
     }
 
     func permanentSources(in categoryName: String) -> [MasterySourceViewModel] {
-        (permanentSourceGroups.first { $0.name == categoryName }?.sources ?? [])
-            .sorted { $0.name < $1.name }
-            .map { MasterySourceViewModel(source: $0) }
+        let isStarChart = categoryName == MasterySourceType.nodes.rawValue
+            || categoryName == MasterySourceType.junctions.rawValue
+        return (permanentSourceGroups.first { $0.name == categoryName }?.sources ?? [])
+            .sorted { $0.displayName < $1.displayName }
+            .map { MasterySourceViewModel(source: $0, stripsStarChartModeSuffix: isStarChart) }
     }
 
     // MARK: - Helper Functions

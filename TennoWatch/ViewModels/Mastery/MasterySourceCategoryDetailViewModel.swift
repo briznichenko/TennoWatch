@@ -25,40 +25,65 @@ final class MasterySourceCategoryDetailViewModel {
     var searchText = ""
     var filter: Filter = .missing
     var sortOption: SortOption = .name
+    var starChartMode: StarChartMode = .base {
+        didSet { reconcileFilter() }
+    }
 
     // MARK: - Computed Properties
     private var masterySources: [MasterySourceModel] {
         (category?.sources ?? []).filter { $0.mastery > 0 }
     }
 
+    private var modeFilteredSources: [MasterySourceModel] {
+        guard isStarChartCategory else { return masterySources }
+        return masterySources.filter { $0.starChartMode == starChartMode }
+    }
+
     var availableFilters: [Filter] {
-        let sources = masterySources
+        let sources = modeFilteredSources
         return Filter.allCases.filter { filter in
             sources.contains { filter.matches($0.masteryState) }
         }
     }
 
     var sortedItems: [MasterySourceModel] {
-        let filtered = masterySources.filter {
-            filter.matches($0.masteryState) && ($0.name.matchesSearch(searchText) || $0.uniqueName.matchesSearch(searchText))
+        let filtered = modeFilteredSources.filter {
+            filter.matches($0.masteryState) && $0.searchableText.matchesSearch(searchText)
         }
         switch sortOption {
-        case .name: return filtered.sorted { $0.name < $1.name }
+        case .name: return filtered.sorted { $0.displayName < $1.displayName }
         case .pointsRemaining:
             return filtered.sorted {
                 let lhs = $0.isMastered == true ? 0 : $0.mastery
                 let rhs = $1.isMastered == true ? 0 : $1.mastery
-                return lhs == rhs ? $0.name < $1.name : lhs > rhs
+                return lhs == rhs ? $0.displayName < $1.displayName : lhs > rhs
             }
         }
     }
 
-    var isStarChartCategory: Bool {
-        categoryName == MasterySourceType.nodes.rawValue || categoryName == MasterySourceType.junctions.rawValue
+    var isNodeCategory: Bool {
+        categoryName == MasterySourceType.nodes.rawValue
     }
 
-    var starChartSections: [StarChartSection<MasterySourceModel>] {
-        StarChartMode.sections(from: sortedItems, mode: \.starChartMode)
+    var isStarChartCategory: Bool {
+        isNodeCategory || categoryName == MasterySourceType.junctions.rawValue
+    }
+
+    var nodePlanetSections: [StarChartPlanetSection<MasterySourceModel>] {
+        let sections = StarChartNode.planetSections(from: sortedItems, planet: \.planet)
+        switch sortOption {
+        case .name:
+            return sections
+        case .pointsRemaining:
+            return sections.sorted { lhs, rhs in
+                let lhsPoints = lhs.items.reduce(0) { $0 + ($1.isMastered == true ? 0 : $1.mastery) }
+                let rhsPoints = rhs.items.reduce(0) { $0 + ($1.isMastered == true ? 0 : $1.mastery) }
+                if lhsPoints != rhsPoints { return lhsPoints > rhsPoints }
+                guard let lhsPlanet = lhs.planet else { return false }
+                guard let rhsPlanet = rhs.planet else { return true }
+                return lhsPlanet.localizedStandardCompare(rhsPlanet) == .orderedAscending
+            }
+        }
     }
 
     // MARK: - Init
@@ -75,11 +100,16 @@ final class MasterySourceCategoryDetailViewModel {
         defer { isLoading = false }
         do {
             category = try await catalogRepository.getMasterySources(named: .init(rawValue: categoryName))
-            if !availableFilters.contains(filter), let firstFilter = availableFilters.first {
-                filter = firstFilter
-            }
+            reconcileFilter()
         } catch {
             errorManager.append(error)
+        }
+    }
+
+    // MARK: - Helper Functions
+    private func reconcileFilter() {
+        if !availableFilters.contains(filter), let firstFilter = availableFilters.first {
+            filter = firstFilter
         }
     }
 }
