@@ -96,22 +96,6 @@ struct WorldStateGridView: View {
                     vaultTraderCard
                     steelPathCard
                     flashSalesCard
-                    primeReleasesCard
-                }
-            }
-        }
-    }
-
-    // MARK: - Cards
-    @ViewBuilder
-    private var primeReleasesCard: some View {
-        if let updatedAt = viewModel.primeReleaseDataUpdatedAt, !viewModel.primeReleaseCandidates.isEmpty {
-            NavigationLink {
-                PrimeReleaseListView(candidates: viewModel.primeReleaseCandidates, updatedAt: updatedAt)
-            } label: {
-                CardView(icon: "sparkles", title: Strings.WorldState.primeReleasesHeader) {
-                    Text(viewModel.primeReleaseCandidates.map { $0.name + " Prime" }.joined(separator: ", "))
-                        .lineLimit(Layout.summaryLineLimit)
                 }
             }
         }
