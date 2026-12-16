@@ -9,15 +9,19 @@ then passes it to [`WorldStateView`](../../TennoWatch/Views/WorldState/WorldStat
 
 ## Dashboard and navigation
 
-`WorldStateView` wraps `WorldStateGridView` in a `NavigationStack`. The dashboard
-uses a scroll view with a wide Void Trader card, active events, and an adaptive
-card grid. Accessibility text sizes use a single column. Cards appear only when
-their corresponding data is available.
+`WorldStateView` wraps `WorldStateGridView` in a `NavigationStack`, showing a
+loader on initial fetch and a retryable `ContentUnavailableView` if no snapshot
+is available. The dashboard uses a scroll view with a wide Void Trader hero
+card, active events, and three adaptive sections (*Live now*, *Daily & weekly*,
+and *Traders & market*). Accessibility text sizes use a single column. Cards
+and sections appear only when their corresponding data is available.
 
-The grid covers invasions, fissures, sortie, Archon Hunt, Nightwave, Vault Trader,
-Steel Path offerings, alerts, Archimedea, the calendar, flash sales, cycles, and
-potential Prime releases. Inline `NavigationLink` destinations open their detail
-lists/screens. Sortie and Archon Hunt share `SortieDetailView`; both traders share
+The *Live now* section starts with an at-a-glance `WorldStateCyclesCard`
+followed by invasions, fissures, and alerts. *Daily & weekly* covers sortie,
+Archon Hunt, Nightwave, Archimedea, and the calendar. *Traders & market* covers
+Vault Trader, Steel Path offerings, flash sales, and potential Prime releases.
+Inline `NavigationLink` destinations open their detail lists/screens. Sortie
+and Archon Hunt share `SortieDetailView`; both traders share
 `TraderInventoryListView`.
 
 Invasions group by planet. Fissures group by star chart, then relic tier; the tier

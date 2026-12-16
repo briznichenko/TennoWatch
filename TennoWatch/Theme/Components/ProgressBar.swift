@@ -10,18 +10,21 @@ import SwiftUI
 struct ProgressBar: View {
     // MARK: - Object Properties
     let value: Double
+    var tint: Color = .accent
+    var trackColor: Color = .divider
+    var height: CGFloat = Layout.height
 
     // MARK: - Body
     var body: some View {
         GeometryReader { geometry in
             ZStack(alignment: .leading) {
-                Capsule().fill(Color.divider)
+                Capsule().fill(trackColor)
                 Capsule()
-                    .fill(Color.accent)
+                    .fill(tint)
                     .frame(width: geometry.size.width * value.clamped(to: 0...1))
             }
         }
-        .frame(height: Layout.height)
+        .frame(height: height)
     }
 }
 

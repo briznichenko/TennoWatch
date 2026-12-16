@@ -37,6 +37,11 @@ struct InvasionListView: View {
             }
         }
         .listStyle(.plain)
+        .overlay {
+            if filteredGroups.isEmpty && !searchText.isEmpty {
+                ContentUnavailableView.search(text: searchText)
+            }
+        }
         .searchable(text: $searchText, prompt: Strings.Common.searchNodes)
         .navigationTitle(Strings.WorldState.invasionsHeader)
         .inlineNavigationTitle()

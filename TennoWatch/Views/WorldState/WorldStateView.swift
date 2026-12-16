@@ -19,20 +19,40 @@ struct WorldStateView: View {
     // MARK: - Body
     var body: some View {
         NavigationStack {
-            WorldStateGridView(viewModel: viewModel)
-                .navigationTitle(Strings.WorldState.title)
-                .overlay {
-                    if viewModel.isLoading && viewModel.worldState == nil {
-                        LotusLoaderView()
+            Group {
+                if viewModel.worldState != nil {
+                    WorldStateGridView(viewModel: viewModel)
+                } else if viewModel.isLoading {
+                    Color.bg
+                        .ignoresSafeArea()
+                        .overlay { LotusLoaderView() }
+                } else {
+                    ScrollView {
+                        ContentUnavailableView {
+                            Label(Strings.WorldState.emptyTitle, systemImage: "globe.europe.africa")
+                        } description: {
+                            Text(Strings.WorldState.emptyMessage)
+                        } actions: {
+                            Button(Strings.Common.retry) {
+                                Task {
+                                    await viewModel.fetchWorldState(forceRefresh: true)
+                                }
+                            }
+                            .buttonStyle(.borderedProminent)
+                        }
+                        .containerRelativeFrame(.vertical)
                     }
+                    .background(Color.bg)
                 }
-                .handleErrorAlert(with: viewModel.errorManager)
-                .task {
-                    await viewModel.fetchWorldState()
-                }
-                .platformRefreshable(isDisabled: viewModel.isLoading) {
-                    await viewModel.fetchWorldState(forceRefresh: true)
-                }
+            }
+            .navigationTitle(Strings.WorldState.title)
+            .handleErrorAlert(with: viewModel.errorManager)
+            .task {
+                await viewModel.fetchWorldState()
+            }
+            .platformRefreshable(isDisabled: viewModel.isLoading) {
+                await viewModel.fetchWorldState(forceRefresh: true)
+            }
         }
     }
 }

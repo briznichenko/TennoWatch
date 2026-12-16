@@ -26,7 +26,7 @@ struct WorldStateEventsCard: View {
             .padding(.top, Layout.rowSpacing)
         } label: {
             HStack {
-                DashboardSectionHeader(title: Strings.WorldState.eventsHeader, icon: "sparkles")
+                DashboardSectionHeader(title: Strings.WorldState.eventsHeader, icon: "megaphone.fill")
                 Spacer()
                 Text(events.count, format: .number)
                     .font(.subheadline.weight(.semibold))
@@ -66,41 +66,25 @@ struct WorldStateEventsCard: View {
             }
 
             if let progress = event.communityProgress {
-                ProgressView(value: progress) {
-                    Text(Strings.WorldState.communityProgress)
-                } currentValueLabel: {
-                    Text(progress, format: .percent.precision(.fractionLength(0...1)))
-                        .monospacedDigit()
-                }
-                .progressViewStyle(EventProgressStyle(tint: accent))
-                .font(.caption)
-                .foregroundStyle(accent)
-                .tint(accent)
-            }
-        }
-    }
-}
-
-private struct EventProgressStyle: ProgressViewStyle {
-    let tint: Color
-
-    func makeBody(configuration: Configuration) -> some View {
-        VStack(alignment: .leading, spacing: Layout.detailSpacing) {
-            HStack {
-                configuration.label
-                Spacer()
-                configuration.currentValueLabel
-            }
-            GeometryReader { geometry in
-                Capsule()
-                    .fill(tint.opacity(Layout.trackOpacity))
-                    .overlay(alignment: .leading) {
-                        Capsule()
-                            .fill(tint)
-                            .frame(width: geometry.size.width * (configuration.fractionCompleted ?? 0))
+                VStack(alignment: .leading, spacing: Layout.detailSpacing) {
+                    HStack {
+                        Text(Strings.WorldState.communityProgress)
+                        Spacer()
+                        Text(progress, format: .percent.precision(.fractionLength(0...1)))
+                            .monospacedDigit()
                     }
+                    .font(.caption)
+                    .foregroundStyle(accent)
+
+                    ProgressBar(
+                        value: progress,
+                        tint: accent,
+                        trackColor: accent.opacity(Layout.trackOpacity),
+                        height: Layout.progressHeight
+                    )
+                }
+                .accessibilityElement(children: .combine)
             }
-            .frame(height: Layout.progressHeight)
         }
     }
 }

@@ -12,13 +12,22 @@ struct FlashSaleListView: View {
 
     @State private var searchText = ""
 
+    private var filteredFlashSales: [FlashSale] {
+        flashSales.filter { $0.item.matchesSearch(searchText) }
+    }
+
     var body: some View {
         ThemedList {
-            ForEach(Array(flashSales.enumerated().filter { $0.element.item.matchesSearch(searchText) }), id: \.offset) { _, flashSale in
+            ForEach(filteredFlashSales, id: \.stableID) { flashSale in
                 FlashSaleRowView(flashSale: flashSale)
             }
         }
         .listStyle(.plain)
+        .overlay {
+            if filteredFlashSales.isEmpty && !searchText.isEmpty {
+                ContentUnavailableView.search(text: searchText)
+            }
+        }
         .searchable(text: $searchText, prompt: Strings.Common.searchItems)
         .navigationTitle(Strings.WorldState.flashSalesHeader)
         .inlineNavigationTitle()

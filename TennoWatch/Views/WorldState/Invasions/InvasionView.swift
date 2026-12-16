@@ -14,19 +14,22 @@ struct InvasionView: View {
     // MARK: - Computed Properties
     private var nodeName: String { invasion.node.nodeNameAndPlanet.name }
 
+    private var progress: Double {
+        guard invasion.requiredRuns > 0 else { return 0 }
+        return min(1, Double(abs(invasion.count)) / Double(invasion.requiredRuns))
+    }
+
     // MARK: - Body
     var body: some View {
         VStack(alignment: .leading, spacing: Layout.contentSpacing) {
             Text(nodeName)
                 .font(.subheadline.weight(.medium))
-            HStack {
+            HStack(alignment: .top) {
                 factionView(invasion.attacker, isAttacker: true)
                 Spacer()
                 factionView(invasion.defender, isAttacker: false)
             }
-            let requiredRuns = 1.0 / Double(invasion.requiredRuns)
-            let current = Double(abs(invasion.count)) * requiredRuns
-            ProgressView(value: current > 1 ? 1 : current)
+            ProgressBar(value: progress)
         }
         .padding(.vertical, Layout.verticalPadding)
     }
@@ -35,26 +38,28 @@ struct InvasionView: View {
     private func factionView(_ faction: Faction, isAttacker: Bool) -> some View {
         VStack(alignment: isAttacker ? .leading : .trailing, spacing: Layout.factionSpacing) {
             Text(faction.faction)
-                .font(.caption)
-                .foregroundStyle(isAttacker ? .red : .green)
-            if let reward = faction.reward?.items.first {
-                Text(reward)
-                    .font(.caption2)
-                    .foregroundStyle(Color.labelSecondary)
-            }
-            if let countedReward = faction.reward?.countedItems.first {
-                Text("\(countedReward.key), \(countedReward.count)")
-                    .font(.caption2)
-                    .foregroundStyle(Color.labelSecondary)
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(isAttacker ? Color.invasionAttacker : Color.invasionDefender)
+            if let reward = faction.reward {
+                ForEach(reward.items, id: \.self) { item in
+                    Text(item)
+                        .font(.caption2)
+                        .foregroundStyle(Color.labelSecondary)
+                }
+                ForEach(reward.countedItems, id: \.key) { countedReward in
+                    Text(Strings.WorldState.countedReward(count: countedReward.count, name: countedReward.type))
+                        .font(.caption2)
+                        .foregroundStyle(Color.labelSecondary)
+                }
             }
         }
     }
 }
 
 private struct Layout {
-    static let contentSpacing: CGFloat = 3
-    static let factionSpacing: CGFloat = 1
-    static let verticalPadding: CGFloat = 2
+    static let contentSpacing: CGFloat = 6
+    static let factionSpacing: CGFloat = 2
+    static let verticalPadding: CGFloat = 4
 }
 
 #Preview {

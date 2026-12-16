@@ -19,11 +19,17 @@ struct FissureRowView: View {
                     .foregroundStyle(Color.labelSecondary)
             }
             Spacer()
-            if fissure.isStorm {
-                Image(systemName: "wind")
-                    .foregroundStyle(Color.labelSecondary)
+            HStack(spacing: ListLayout.detailSpacing) {
+                if fissure.isStorm {
+                    Image(systemName: "wind")
+                        .font(.caption)
+                        .foregroundStyle(Color.labelSecondary)
+                        .accessibilityLabel(Strings.WorldState.voidStorm)
+                }
+                LiveCountdownText(date: fissure.expiry, showsSeconds: false)
             }
         }
+        .frame(minHeight: ListLayout.minimumRowHeight)
     }
 }
 

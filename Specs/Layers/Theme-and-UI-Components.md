@@ -49,8 +49,8 @@ Feature views use these platform APIs without platform compilation checks.
   provide section headings for their respective layouts.
 - `LiveCountdownText` uses a periodic `TimelineView`, updating every second or
   minute and clamping elapsed countdowns to zero. A ticking label does not reload
-  its underlying API data. `FissureRowView` currently shows node/mission/enemy and
-  storm state, without an expiry countdown.
+  its underlying API data. `FissureRowView` displays node, enemy/mission type,
+  Void Storm indicator, and expiry countdown.
 - `LotusMark` and `LotusLoaderView` provide shared branding/loading presentation.
 - `ItemWikiLink` connects item actions to the environment's `WikiCoordinator`.
 

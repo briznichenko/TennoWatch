@@ -10,13 +10,37 @@ import SwiftUI
 struct NightwaveListView: View {
     let nightwave: Nightwave
 
+    private var totalStanding: Int {
+        nightwave.activeChallenges.reduce(0) { $0 + Int($1.reputation) }
+    }
+
     var body: some View {
         ThemedList {
-            ForEach(Array(nightwave.activeChallenges.enumerated()), id: \.offset) { _, challenge in
-                NightwaveChallengeRowView(challenge: challenge)
+            Section {
+                HStack {
+                    VStack(alignment: .leading, spacing: ListLayout.compactDetailSpacing) {
+                        Text(nightwave.tag)
+                            .font(.headline)
+                        Text(Strings.WorldState.nightwaveChallengesCount(nightwave.activeChallenges.count))
+                            .font(.caption)
+                            .foregroundStyle(Color.labelSecondary)
+                    }
+                    Spacer()
+                    Text(Strings.WorldState.nightwaveStandingAvailable(totalStanding))
+                        .font(.caption.monospacedDigit())
+                        .foregroundStyle(Color.labelSecondary)
+                }
+                .frame(minHeight: ListLayout.minimumRowHeight)
+            }
+
+            Section {
+                ForEach(nightwave.activeChallenges, id: \.stableID) { challenge in
+                    NightwaveChallengeRowView(challenge: challenge)
+                }
             }
         }
-        .navigationTitle(nightwave.tag)
+        .listStyle(.plain)
+        .navigationTitle(Strings.WorldState.nightwaveHeader)
         .inlineNavigationTitle()
     }
 }

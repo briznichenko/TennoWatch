@@ -35,6 +35,7 @@ struct CardView<Summary: View>: View {
             .fixedSize(horizontal: false, vertical: true)
             .frame(maxWidth: .infinity, minHeight: Layout.minimumSummaryHeight, alignment: .topLeading)
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .padding(Layout.contentPadding)
         .background(DashboardCardBackground())
         .contentShape(.rect)

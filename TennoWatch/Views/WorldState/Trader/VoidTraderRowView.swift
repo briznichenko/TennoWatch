@@ -14,7 +14,7 @@ struct VoidTraderRowView: View {
         TimelineView(.periodic(from: .now, by: CountdownRefreshInterval.second)) { context in
             let countdown = voidTrader.countdown(at: context.date)
             VStack(alignment: .leading, spacing: ListLayout.detailSpacing) {
-                Text(voidTrader.character)
+                Text(voidTrader.displayCharacter)
                     .font(.headline)
                 Text(voidTrader.location)
                     .font(.caption)

@@ -12,9 +12,9 @@ struct CalendarDetailView: View {
 
     var body: some View {
         ThemedList {
-            ForEach(Array(calendar.days.enumerated()), id: \.offset) { _, day in
+            ForEach(calendar.days, id: \.date) { day in
                 Section {
-                    ForEach(Array(day.events.enumerated()), id: \.offset) { _, event in
+                    ForEach(day.events, id: \.stableID) { event in
                         CalendarEventRowView(event: event)
                     }
                 } header: {

@@ -30,10 +30,13 @@ struct FissureListView: View {
                 Section {
                     ForEach(group.tiers) { tier in
                         Text(tier.tier)
-                            .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(Color.labelSecondary)
+                            .font(.caption.weight(.semibold))
+                            .textCase(.uppercase)
+                            .tracking(DashboardLayout.headingTracking)
+                            .foregroundStyle(Color.accent)
+                            .listRowBackground(Color.bg)
                             .listRowSeparator(.hidden)
-                        ForEach(tier.fissures, id: \.nodeKey) { fissure in
+                        ForEach(tier.fissures, id: \.stableID) { fissure in
                             FissureRowView(fissure: fissure)
                         }
                     }
@@ -43,6 +46,11 @@ struct FissureListView: View {
             }
         }
         .listStyle(.plain)
+        .overlay {
+            if filteredGroups.isEmpty && !searchText.isEmpty {
+                ContentUnavailableView.search(text: searchText)
+            }
+        }
         .searchable(text: $searchText, prompt: Strings.Common.searchNodes)
         .navigationTitle(Strings.WorldState.fissuresHeader)
         .inlineNavigationTitle()

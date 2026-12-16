@@ -15,24 +15,12 @@ struct WorldStateGridView: View {
     // MARK: - Body
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: DashboardLayout.sectionSpacing) {
+            VStack(alignment: .leading, spacing: Layout.groupSpacing) {
                 voidTraderCard
                 eventsCard
-                LazyVGrid(columns: columns, spacing: DashboardLayout.gridSpacing) {
-                    invasionsCard
-                    fissuresCard
-                    sortieCard
-                    archonHuntCard
-                    nightwaveCard
-                    vaultTraderCard
-                    steelPathCard
-                    alertsCard
-                    archimedeaCard
-                    calendarCard
-                    flashSalesCard
-                    cyclesCard
-                    primeReleasesCard
-                }
+                liveSection
+                activitiesSection
+                tradersSection
             }
             .frame(maxWidth: DashboardLayout.maximumContentWidth)
             .padding(DashboardLayout.contentPadding)
@@ -46,6 +34,74 @@ struct WorldStateGridView: View {
         dynamicTypeSize.isAccessibilitySize ? [GridItem(.flexible())] : AppPresentation.worldStateColumns
     }
 
+    private var hasLiveContent: Bool {
+        !viewModel.cycles.isEmpty || !viewModel.invasions.isEmpty || !viewModel.fissures.isEmpty || !viewModel.alerts.isEmpty
+    }
+
+    private var hasActivitiesContent: Bool {
+        viewModel.worldState?.sortie != nil
+            || viewModel.worldState?.archonHunt != nil
+            || viewModel.worldState?.nightwave != nil
+            || !viewModel.archimedeas.isEmpty
+            || viewModel.calendar != nil
+    }
+
+    private var hasTradersContent: Bool {
+        viewModel.vaultTrader != nil
+            || viewModel.steelPath != nil
+            || !viewModel.flashSales.isEmpty
+            || (viewModel.primeReleaseDataUpdatedAt != nil && !viewModel.primeReleaseCandidates.isEmpty)
+    }
+
+    // MARK: - Sections
+    @ViewBuilder
+    private var liveSection: some View {
+        if hasLiveContent {
+            VStack(alignment: .leading, spacing: DashboardLayout.sectionSpacing) {
+                DashboardSectionHeader(title: Strings.WorldState.liveSectionHeader, icon: "bolt.fill")
+                cyclesCard
+                if !viewModel.invasions.isEmpty || !viewModel.fissures.isEmpty || !viewModel.alerts.isEmpty {
+                    LazyVGrid(columns: columns, spacing: DashboardLayout.gridSpacing) {
+                        invasionsCard
+                        fissuresCard
+                        alertsCard
+                    }
+                }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var activitiesSection: some View {
+        if hasActivitiesContent {
+            VStack(alignment: .leading, spacing: DashboardLayout.sectionSpacing) {
+                DashboardSectionHeader(title: Strings.WorldState.activitiesSectionHeader, icon: "calendar.badge.clock")
+                LazyVGrid(columns: columns, spacing: DashboardLayout.gridSpacing) {
+                    sortieCard
+                    archonHuntCard
+                    nightwaveCard
+                    archimedeaCard
+                    calendarCard
+                }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var tradersSection: some View {
+        if hasTradersContent {
+            VStack(alignment: .leading, spacing: DashboardLayout.sectionSpacing) {
+                DashboardSectionHeader(title: Strings.WorldState.tradersSectionHeader, icon: "bag.fill")
+                LazyVGrid(columns: columns, spacing: DashboardLayout.gridSpacing) {
+                    vaultTraderCard
+                    steelPathCard
+                    flashSalesCard
+                    primeReleasesCard
+                }
+            }
+        }
+    }
+
     // MARK: - Cards
     @ViewBuilder
     private var primeReleasesCard: some View {
@@ -55,7 +111,7 @@ struct WorldStateGridView: View {
             } label: {
                 CardView(icon: "sparkles", title: Strings.WorldState.primeReleasesHeader) {
                     Text(viewModel.primeReleaseCandidates.map { $0.name + " Prime" }.joined(separator: ", "))
-                        .lineLimit(Layout.cycleSummaryLineLimit)
+                        .lineLimit(Layout.summaryLineLimit)
                 }
             }
         }
@@ -76,10 +132,7 @@ struct WorldStateGridView: View {
             NavigationLink {
                 CycleListView(cycles: viewModel.cycles)
             } label: {
-                CardView(icon: "clock.arrow.2.circlepath", title: Strings.WorldState.cyclesHeader) {
-                    Text(viewModel.cycles.map(\.title).joined(separator: ", "))
-                        .lineLimit(Layout.cycleSummaryLineLimit)
-                }
+                WorldStateCyclesCard(cycles: viewModel.cycles)
             }
         }
     }
@@ -91,7 +144,7 @@ struct WorldStateGridView: View {
                 InvasionListView(groups: viewModel.invasionsByPlanet)
             } label: {
                 CardView(icon: "flame.fill", title: Strings.WorldState.invasionsHeader) {
-                    Text("\(viewModel.invasions.count)")
+                    Text(Strings.WorldState.activeCount(viewModel.invasions.count))
                 }
             }
         }
@@ -104,7 +157,7 @@ struct WorldStateGridView: View {
                 FissureListView(groups: viewModel.fissuresByStarChart)
             } label: {
                 CardView(icon: "tornado", title: Strings.WorldState.fissuresHeader) {
-                    Text("\(viewModel.fissures.count)")
+                    Text(Strings.WorldState.activeCount(viewModel.fissures.count))
                 }
             }
         }
@@ -167,7 +220,7 @@ struct WorldStateGridView: View {
                 TraderInventoryListView(trader: vaultTrader)
             } label: {
                 CardView(icon: "lock.fill", title: Strings.WorldState.vaultTraderHeader) {
-                    LiveCountdownText(date: vaultTrader.expiry)
+                    LiveCountdownText(date: vaultTrader.expiry, showsSeconds: false)
                 }
             }
         }
@@ -180,7 +233,7 @@ struct WorldStateGridView: View {
                 SteelPathDetailView(steelPath: steelPath)
             } label: {
                 CardView(icon: "graduationcap.fill", title: Strings.WorldState.steelPathHeader) {
-                    LiveCountdownText(date: steelPath.expiry)
+                    LiveCountdownText(date: steelPath.expiry, showsSeconds: false)
                 }
             }
         }
@@ -193,7 +246,7 @@ struct WorldStateGridView: View {
                 AlertListView(alerts: viewModel.alerts)
             } label: {
                 CardView(icon: "bell.fill", title: Strings.WorldState.alertsHeader) {
-                    Text("\(viewModel.alerts.count)")
+                    Text(Strings.WorldState.activeCount(viewModel.alerts.count))
                 }
             }
         }
@@ -206,7 +259,7 @@ struct WorldStateGridView: View {
                 ArchimedeaListView(archimedeas: viewModel.archimedeas)
             } label: {
                 CardView(icon: "atom", title: Strings.WorldState.archimedeaHeader) {
-                    Text("\(viewModel.archimedeas.count)")
+                    Text(Strings.WorldState.activeCount(viewModel.archimedeas.count))
                 }
             }
         }
@@ -232,7 +285,7 @@ struct WorldStateGridView: View {
                 FlashSaleListView(flashSales: viewModel.flashSales)
             } label: {
                 CardView(icon: "tag.fill", title: Strings.WorldState.flashSalesHeader) {
-                    Text("\(viewModel.flashSales.count)")
+                    Text(Strings.WorldState.activeCount(viewModel.flashSales.count))
                 }
             }
         }
@@ -240,5 +293,6 @@ struct WorldStateGridView: View {
 }
 
 private struct Layout {
-    static let cycleSummaryLineLimit = 2
+    static let groupSpacing: CGFloat = 20
+    static let summaryLineLimit = 2
 }

@@ -41,6 +41,8 @@ struct ArchimedeaMission: NetworkModel {
     let missionType: String
     let missionTypeKey: String
     let risks: [ArchimedeaMissionDifficultyRisk]
+
+    var stableID: String { "\(missionTypeKey)-\(factionKey)-\(deviation.key)" }
 }
 
 struct PersonalModifier: NetworkModel {
@@ -57,6 +59,8 @@ struct Archimedea: NetworkModel {
     let personalModifiers: [PersonalModifier]
     let `type`: String
     let typeKey: String
+
+    var stableID: String { id ?? typeKey }
 }
 
 struct Alert: NetworkModel {
@@ -66,6 +70,8 @@ struct Alert: NetworkModel {
     let mission: Mission
     let rewardTypes: [String]
     let tag: String?
+
+    var stableID: String { id ?? "\(mission.nodeKey)-\(mission.typeKey)-\(expiry?.timeIntervalSince1970 ?? 0)" }
 }
 
 struct InterimStep: NetworkModel {
@@ -159,6 +165,10 @@ struct CalendarEvent: NetworkModel {
     let reward: String?
     let uniqueName: String?
     let upgrade: CalendarUpgrade?
+
+    var stableID: String {
+        uniqueName ?? "\(type)-\(challenge?.title ?? reward ?? upgrade?.title ?? "")"
+    }
 }
 
 struct CalendarDay: NetworkModel {
@@ -359,6 +369,8 @@ struct Fissure: NetworkModel {
     let node: String
     let nodeKey: String
     let tier: String
+
+    var stableID: String { id ?? "\(nodeKey)-\(tier)-\(isHard)-\(isStorm)" }
 }
 
 struct FlashSale: NetworkModel {
@@ -372,6 +384,8 @@ struct FlashSale: NetworkModel {
     let item: String
     let premiumOverride: Double?
     let regularOverride: Double?
+
+    var stableID: String { id ?? "\(item)-\(expiry?.timeIntervalSince1970 ?? 0)" }
 }
 
 struct GlobalUpgrade: NetworkModel {
@@ -491,6 +505,8 @@ struct NightwaveChallenge: NetworkModel {
     let isPermanent: Bool
     let reputation: Double
     let title: String
+
+    var stableID: String { id ?? "\(title)-\(desc)" }
 }
 
 struct Nightwave: NetworkModel {
@@ -613,6 +629,27 @@ struct VoidTrader: NetworkModel {
     func countdown(at date: Date) -> (hasArrived: Bool, targetDate: Date?) {
         let hasArrived = activation.map { $0 <= date } ?? true
         return (hasArrived, hasArrived ? expiry : activation)
+    }
+
+    /// Formats raw API character tags such as `"EvilBaroWeek1"` into spaced words
+    /// while leaving normal display names like `"Baro Ki'Teer"` or `"Varzia"` intact.
+    var displayCharacter: String {
+        guard !character.contains(" ") else { return character }
+        var result = ""
+        var previous: Character?
+        for char in character {
+            if let prev = previous {
+                let startsWord = (prev.isLowercase && char.isUppercase)
+                    || (prev.isLetter && char.isNumber)
+                    || (prev.isNumber && char.isLetter)
+                if startsWord {
+                    result.append(" ")
+                }
+            }
+            result.append(char)
+            previous = char
+        }
+        return result
     }
 }
 

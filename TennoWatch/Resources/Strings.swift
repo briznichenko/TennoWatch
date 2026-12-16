@@ -128,8 +128,28 @@ struct Strings {
         static var cycleCold: String { Strings.string("world_state_cycle_cold_key", "Cold") }
         static var cycleCorpus: String { Strings.string("world_state_cycle_corpus_key", "Corpus") }
         static var cycleGrineer: String { Strings.string("world_state_cycle_grineer_key", "Grineer") }
+        static var liveSectionHeader: String { Strings.string("world_state_live_section_header_key", "Live now") }
+        static var activitiesSectionHeader: String { Strings.string("world_state_activities_section_header_key", "Daily & weekly") }
+        static var tradersSectionHeader: String { Strings.string("world_state_traders_section_header_key", "Traders & market") }
+        static var emptyTitle: String { Strings.string("world_state_empty_title_key", "World state unavailable") }
+        static var emptyMessage: String { Strings.string("world_state_empty_message_key", "Pull to refresh or try again to load the latest Warframe world state.") }
+        static var noTraderInventory: String { Strings.string("world_state_no_trader_inventory_key", "No inventory available yet") }
+        static var incursionResetsIn: String { Strings.string("world_state_incursion_resets_in_key", "Resets in") }
+        static var voidStorm: String { Strings.string("world_state_void_storm_key", "Void Storm") }
+        static var missionsHeader: String { Strings.string("world_state_missions_header_key", "Missions") }
+        static var nightwaveDaily: String { Strings.string("world_state_nightwave_daily_key", "Daily") }
+        static var nightwaveWeekly: String { Strings.string("world_state_nightwave_weekly_key", "Weekly") }
+        static var nightwaveElite: String { Strings.string("world_state_nightwave_elite_key", "Elite") }
         static var baroArrivesIn: String { Strings.string("world_state_baro_arrives_in_key", "Arrives in") }
         static var baroDepartsIn: String { Strings.string("world_state_baro_departs_in_key", "Departs in") }
+
+        static func activeCount(_ count: Int) -> String {
+            String(format: Strings.string("world_state_active_count_format_key", "%lld active"), count)
+        }
+
+        static func countedReward(count: Int, name: String) -> String {
+            String(format: Strings.string("world_state_counted_reward_format_key", "%lld× %@"), count, name)
+        }
 
         static func nightwaveChallengesCount(_ count: Int) -> String {
             String(format: Strings.string("world_state_nightwave_challenges_count_format_key", "%lld challenges"), count)
@@ -461,6 +481,7 @@ struct Strings {
         static var searchItems: String { Strings.string("common_search_items_key", "Search items") }
         static var searchNodes: String { Strings.string("common_search_nodes_key", "Search nodes") }
         static var noSearchResults: String { Strings.string("common_no_search_results_key", "No matching items or nodes") }
+        static var retry: String { Strings.string("common_retry_key", "Try again") }
         static var loading: String { Strings.string("common_loading_key", "Loading") }
     }
 }

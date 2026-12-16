@@ -10,8 +10,18 @@ import SwiftUI
 struct NightwaveChallengeRowView: View {
     let challenge: NightwaveChallenge
 
+    private var kindLabel: String {
+        if challenge.isElite {
+            Strings.WorldState.nightwaveElite
+        } else if challenge.isDaily {
+            Strings.WorldState.nightwaveDaily
+        } else {
+            Strings.WorldState.nightwaveWeekly
+        }
+    }
+
     var body: some View {
-        HStack {
+        HStack(alignment: .top) {
             VStack(alignment: .leading, spacing: ListLayout.compactDetailSpacing) {
                 Text(challenge.title)
                 Text(challenge.desc)
@@ -19,9 +29,14 @@ struct NightwaveChallengeRowView: View {
                     .foregroundStyle(Color.labelSecondary)
             }
             Spacer()
-            Text("+\(Int(challenge.reputation))")
-                .font(.caption)
-                .foregroundStyle(Color.labelSecondary)
+            VStack(alignment: .trailing, spacing: ListLayout.compactDetailSpacing) {
+                Text("+\(Int(challenge.reputation))")
+                    .font(.caption.weight(.semibold).monospacedDigit())
+                    .foregroundStyle(Color.labelPrimary)
+                Text(kindLabel)
+                    .font(.caption2)
+                    .foregroundStyle(Color.labelSecondary)
+            }
         }
     }
 }
