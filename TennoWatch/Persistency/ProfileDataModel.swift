@@ -23,6 +23,10 @@ final class ProfileDataModel: ValueTypeConvertible {
                 result[skill.name] = skill.rank
             },
             missions: missions.map(\.value),
+            affiliations: affiliations.map(\.value),
+            dailyAffiliations: dailyAffiliations.reduce(into: [String: Int]()) { result, entry in
+                result[entry.key] = entry.remaining
+            },
             accountStats: accountStats.value,
             lastUpdated: lastUpdated,
             isLocal: isLocal
@@ -42,6 +46,10 @@ final class ProfileDataModel: ValueTypeConvertible {
     var playerSkills: [IntrinsicsDataModel]
     @Relationship(deleteRule: .cascade, inverse: \ResultMissionDataModel.profile)
     var missions: [ResultMissionDataModel]
+    @Relationship(deleteRule: .cascade, inverse: \AffiliationDataModel.profile)
+    var affiliations: [AffiliationDataModel] = []
+    @Relationship(deleteRule: .cascade, inverse: \DailyAffiliationDataModel.profile)
+    var dailyAffiliations: [DailyAffiliationDataModel] = []
     @Relationship(deleteRule: .cascade)
     var accountStats: AccountStatsDataModel
     var lastUpdated: Date
@@ -54,6 +62,8 @@ final class ProfileDataModel: ValueTypeConvertible {
         items: [ProfileItemDataModel],
         playerSkills: [IntrinsicsDataModel],
         missions: [ResultMissionDataModel],
+        affiliations: [AffiliationDataModel] = [],
+        dailyAffiliations: [DailyAffiliationDataModel] = [],
         accountStats: AccountStatsDataModel,
         lastUpdated: Date,
         isLocal: Bool = false
@@ -64,6 +74,8 @@ final class ProfileDataModel: ValueTypeConvertible {
         self.items = items
         self.playerSkills = playerSkills
         self.missions = missions
+        self.affiliations = affiliations
+        self.dailyAffiliations = dailyAffiliations
         self.accountStats = accountStats
         self.lastUpdated = lastUpdated
         self.isLocal = isLocal
@@ -82,6 +94,8 @@ struct Profile: PersistentModelConvertible {
             items: items.map(\.model),
             playerSkills: playerSkills.map { .init(name: $0.key, rank: $0.value) },
             missions: missions.map { .init(completes: $0.completes, tier: $0.tier, tag: $0.tag) },
+            affiliations: affiliations.map { .init(from: $0) },
+            dailyAffiliations: dailyAffiliations.map { .init(key: $0.key, remaining: $0.value) },
             accountStats: accountStats.model,
             lastUpdated: lastUpdated,
             isLocal: isLocal
@@ -95,9 +109,38 @@ struct Profile: PersistentModelConvertible {
     let items: [ProfileItemModel]
     let playerSkills: [String: Int]
     let missions: [ResultMission]
+    let affiliations: [Affiliation]
+    let dailyAffiliations: [String: Int]
     let accountStats: AccountStats
     let lastUpdated: Date
     var isLocal: Bool = false
+
+    // MARK: - Init
+    init(
+        accountID: OID,
+        displayName: String,
+        playerLevel: Int,
+        items: [ProfileItemModel],
+        playerSkills: [String: Int],
+        missions: [ResultMission],
+        affiliations: [Affiliation] = [],
+        dailyAffiliations: [String: Int] = [:],
+        accountStats: AccountStats,
+        lastUpdated: Date,
+        isLocal: Bool = false
+    ) {
+        self.accountID = accountID
+        self.displayName = displayName
+        self.playerLevel = playerLevel
+        self.items = items
+        self.playerSkills = playerSkills
+        self.missions = missions
+        self.affiliations = affiliations
+        self.dailyAffiliations = dailyAffiliations
+        self.accountStats = accountStats
+        self.lastUpdated = lastUpdated
+        self.isLocal = isLocal
+    }
 }
 
 @Model
@@ -267,6 +310,48 @@ struct Intrinsics: Codable, Hashable, Equatable, Sendable {
 extension Intrinsics: PersistentModelConvertible {
     var model: IntrinsicsDataModel {
         .init(name: name, rank: rank)
+    }
+}
+
+@Model
+final class AffiliationDataModel {
+    // MARK: - Object Properties
+    var tag: String
+    var standing: Int
+    var title: Int
+    var profile: ProfileDataModel?
+
+    // MARK: - Init
+    init(tag: String, standing: Int, title: Int) {
+        self.tag = tag
+        self.standing = standing
+        self.title = title
+    }
+
+    init(from affiliation: Affiliation) {
+        self.tag = affiliation.tag
+        self.standing = affiliation.standing
+        self.title = affiliation.title
+    }
+}
+
+extension AffiliationDataModel: ValueTypeConvertible {
+    var value: Affiliation {
+        .init(tag: tag, standing: standing, title: title)
+    }
+}
+
+@Model
+final class DailyAffiliationDataModel {
+    // MARK: - Object Properties
+    var key: String
+    var remaining: Int
+    var profile: ProfileDataModel?
+
+    // MARK: - Init
+    init(key: String, remaining: Int) {
+        self.key = key
+        self.remaining = remaining
     }
 }
 

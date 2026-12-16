@@ -37,6 +37,12 @@ extension PersistencyService {
             for model in try context.fetch(FetchDescriptor<IntrinsicsDataModel>()) {
                 context.delete(model)
             }
+            for model in try context.fetch(FetchDescriptor<AffiliationDataModel>()) {
+                context.delete(model)
+            }
+            for model in try context.fetch(FetchDescriptor<DailyAffiliationDataModel>()) {
+                context.delete(model)
+            }
             for model in try context.fetch(FetchDescriptor<MasterySourceDataModel>()) {
                 context.delete(model)
             }

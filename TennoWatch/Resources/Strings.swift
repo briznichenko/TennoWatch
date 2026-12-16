@@ -346,6 +346,41 @@ struct Strings {
         static var railjackIntrinsics: String { Strings.string("profile_railjack_intrinsics_key", "Railjack Intrinsics") }
         static var drifterIntrinsics: String { Strings.string("profile_drifter_intrinsics_key", "Drifter Intrinsics") }
 
+        static var syndicatesRow: String { Strings.string("profile_syndicates_row_key", "Syndicates") }
+        static var syndicatesTitle: String { Strings.string("profile_syndicates_title_key", "Syndicates") }
+        static var syndicateCategoryFactions: String { Strings.string("profile_syndicate_category_factions_key", "Factions") }
+        static var syndicateCategoryHubs: String { Strings.string("profile_syndicate_category_hubs_key", "Open world & hubs") }
+        static var syndicateCategoryTau: String { Strings.string("profile_syndicate_category_tau_key", "Tau") }
+        static var syndicateCategoryOther: String { Strings.string("profile_syndicate_category_other_key", "Other") }
+
+        static func syndicateRankOfMax(rank: Int, maxRank: Int) -> String {
+            String(format: Strings.string("profile_syndicate_rank_of_max_format_key", "Rank %lld / %lld"), rank, maxRank)
+        }
+
+        static func syndicateRank(_ rank: Int) -> String {
+            String(format: Strings.string("profile_syndicate_rank_format_key", "Rank %lld"), rank)
+        }
+
+        static func syndicateTier(_ tier: Int) -> String {
+            String(format: Strings.string("profile_syndicate_tier_format_key", "Tier %lld"), tier)
+        }
+
+        static func syndicateStanding(current: String, cap: String) -> String {
+            String(format: Strings.string("profile_syndicate_standing_format_key", "%@ / %@"), current, cap)
+        }
+
+        static func syndicateTotalStanding(_ total: String) -> String {
+            String(format: Strings.string("profile_syndicate_total_standing_format_key", "%@ total"), total)
+        }
+
+        static func syndicateDailyRemaining(remaining: String, cap: String) -> String {
+            String(format: Strings.string("profile_syndicate_daily_remaining_format_key", "%@ / %@ daily left"), remaining, cap)
+        }
+
+        static func syndicateSharedDailyRemaining(remaining: String, cap: String) -> String {
+            String(format: Strings.string("profile_syndicate_shared_daily_remaining_format_key", "Shared daily cap: %@ / %@ left"), remaining, cap)
+        }
+
         static var itemsRow: String { Strings.string("profile_items_row_key", "Weapon & Warframe Stats") }
         static var itemsTitle: String { Strings.string("profile_items_title_key", "Weapon & Warframe Stats") }
 

@@ -40,20 +40,22 @@ struct ProfileInfoModel: Decodable {
     let migratedToConsole: Bool
     let missions: [ResultMission]
     let affiliations: [Affiliation]
-    let dailyAffiliation: Int
-    let dailyAffiliationPvp: Int
-    let dailyAffiliationLibrary: Int
-    let dailyAffiliationCetus: Int
-    let dailyAffiliationQuills: Int
-    let dailyAffiliationSolaris: Int
-    let dailyAffiliationVentkids: Int
-    let dailyAffiliationVox: Int
-    let dailyAffiliationEntrati: Int
-    let dailyAffiliationNecraloid: Int
-    let dailyAffiliationZariman: Int
-    let dailyAffiliationKahl: Int
-    let dailyAffiliationCavia: Int
-    let dailyAffiliationHex: Int
+    let dailyAffiliation: Int?
+    let dailyAffiliationPvp: Int?
+    let dailyAffiliationLibrary: Int?
+    let dailyAffiliationCetus: Int?
+    let dailyAffiliationQuills: Int?
+    let dailyAffiliationSolaris: Int?
+    let dailyAffiliationVentkids: Int?
+    let dailyAffiliationVox: Int?
+    let dailyAffiliationEntrati: Int?
+    let dailyAffiliationNecraloid: Int?
+    let dailyAffiliationZariman: Int?
+    let dailyAffiliationKahl: Int?
+    let dailyAffiliationCavia: Int?
+    let dailyAffiliationHex: Int?
+    let dailyAffiliationGlaive: Int?
+    let dailyAffiliationTaufornax: Int?
     let dailyFocus: Int
     let unlockedOperator: Bool
     let unlockedAlignment: Bool
@@ -96,10 +98,37 @@ struct ProfileInfoModel: Decodable {
         case dailyAffiliationKahl = "DailyAffiliationKahl"
         case dailyAffiliationCavia = "DailyAffiliationCavia"
         case dailyAffiliationHex = "DailyAffiliationHex"
+        case dailyAffiliationGlaive = "DailyAffiliationGlaive"
+        case dailyAffiliationTaufornax = "DailyAffiliationTaufornax"
         case dailyFocus = "DailyFocus"
         case unlockedOperator = "UnlockedOperator"
         case unlockedAlignment = "UnlockedAlignment"
         case alignment = "Alignment"
+    }
+    var dailyAffiliations: [String: Int] {
+        let pairs: [(CodingKeys, Int?)] = [
+            (.dailyAffiliation, dailyAffiliation),
+            (.dailyAffiliationPvp, dailyAffiliationPvp),
+            (.dailyAffiliationLibrary, dailyAffiliationLibrary),
+            (.dailyAffiliationCetus, dailyAffiliationCetus),
+            (.dailyAffiliationQuills, dailyAffiliationQuills),
+            (.dailyAffiliationSolaris, dailyAffiliationSolaris),
+            (.dailyAffiliationVentkids, dailyAffiliationVentkids),
+            (.dailyAffiliationVox, dailyAffiliationVox),
+            (.dailyAffiliationEntrati, dailyAffiliationEntrati),
+            (.dailyAffiliationNecraloid, dailyAffiliationNecraloid),
+            (.dailyAffiliationZariman, dailyAffiliationZariman),
+            (.dailyAffiliationKahl, dailyAffiliationKahl),
+            (.dailyAffiliationCavia, dailyAffiliationCavia),
+            (.dailyAffiliationHex, dailyAffiliationHex),
+            (.dailyAffiliationGlaive, dailyAffiliationGlaive),
+            (.dailyAffiliationTaufornax, dailyAffiliationTaufornax)
+        ]
+        return pairs.reduce(into: [:]) { result, entry in
+            if let value = entry.1 {
+                result[entry.0.rawValue] = value
+            }
+        }
     }
 }
 
@@ -113,7 +142,7 @@ struct OID: Codable, Hashable, Sendable {
 }
 
 // MARK: - Affiliation
-struct Affiliation: Decodable {
+struct Affiliation: Codable, Hashable, Equatable, Sendable {
     let tag: String
     let standing: Int
     let title: Int

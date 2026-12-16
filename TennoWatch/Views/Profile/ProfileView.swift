@@ -167,6 +167,13 @@ struct ProfileView: View {
                     ProfileRow(title: Strings.Profile.intrinsicsRow, icon: "sparkles", value: viewModel.intrinsicsSummaryText)
                 }
             }
+            if !viewModel.syndicateGroups.isEmpty {
+                NavigationLink {
+                    SyndicatesView(groups: viewModel.syndicateGroups)
+                } label: {
+                    ProfileRow(title: Strings.Profile.syndicatesRow, icon: "rosette", value: viewModel.syndicatesCount.formatted())
+                }
+            }
             if !viewModel.itemStats.isEmpty {
                 NavigationLink {
                     ProfileItemsListView(viewModel: .init(items: viewModel.itemStats))

@@ -32,6 +32,12 @@ final class ProfileViewModel {
     var intrinsicGroups: [IntrinsicGroup] {
         profile?.intrinsicGroups ?? []
     }
+    var syndicateGroups: [SyndicateGroup] {
+        profile?.syndicateGroups ?? []
+    }
+    var syndicatesCount: Int {
+        syndicateGroups.reduce(0) { $0 + $1.syndicates.count }
+    }
     var itemStats: [ProfileItemStat] {
         profile?.itemStats ?? []
     }

@@ -80,6 +80,7 @@ actor PersistentProfileRepository: ProfileRepository {
                 accountID: result.accountID, displayName: result.displayName,
                 playerLevel: result.playerLevel, items: response.stats.weapons,
                 playerSkills: result.playerSkills, missions: result.missions,
+                affiliations: result.affiliations, dailyAffiliations: result.dailyAffiliations,
                 accountStats: .init(stats: response.stats), lastUpdated: .now
             )
             try await persistencyService.perform { context in
@@ -214,6 +215,8 @@ actor PersistentProfileRepository: ProfileRepository {
             for item in profile.items { context.delete(item) }
             for skill in profile.playerSkills { context.delete(skill) }
             for mission in profile.missions { context.delete(mission) }
+            for affiliation in profile.affiliations { context.delete(affiliation) }
+            for daily in profile.dailyAffiliations { context.delete(daily) }
             Self.apply(value.accountStats, to: profile.accountStats)
             profile.displayName = value.displayName
             profile.playerLevel = value.playerLevel
@@ -232,6 +235,8 @@ actor PersistentProfileRepository: ProfileRepository {
         profile.items = items.values.map(\.model)
         profile.playerSkills = value.playerSkills.map { IntrinsicsDataModel(name: $0.key, rank: $0.value) }
         profile.missions = value.missions.map { ResultMissionDataModel(from: $0) }
+        profile.affiliations = value.affiliations.map { AffiliationDataModel(from: $0) }
+        profile.dailyAffiliations = value.dailyAffiliations.map { DailyAffiliationDataModel(key: $0.key, remaining: $0.value) }
     }
     private nonisolated static func apply(_ stats: AccountStats, to model: AccountStatsDataModel) {
         model.deaths = stats.deaths

@@ -337,6 +337,8 @@ extension ProfileInfoModel {
             dailyAffiliationKahl: 0,
             dailyAffiliationCavia: 0,
             dailyAffiliationHex: 0,
+            dailyAffiliationGlaive: nil,
+            dailyAffiliationTaufornax: nil,
             dailyFocus: 0,
             unlockedOperator: false,
             unlockedAlignment: false,
